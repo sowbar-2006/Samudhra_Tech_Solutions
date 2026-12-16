@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Samudhra Tech Solutions (STS) — Anchored Opposite-Side 3D Scroll Stages
+   Blue & White Theme • Strict Column Isolation (No Sideways Crossing)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero Blue & White Accents + Right 3D Workstation Slot
+   -------------------------------------------------------------------------- */
+.hero-blueprint-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 74% 48%, rgba(22, 171, 231, 0.24) 0%, rgba(124, 58, 237, 0.14) 28%, transparent 62%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+}
+
+.hero-scroll-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 74% 52%, rgba(56, 189, 248, 0.42) 0%, rgba(124, 58, 237, 0.22) 32%, transparent 64%);
+}
+
+.hero-bubbles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  display: block;
+}
+
+.hero-cinema-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-stage-slot {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage-card3d {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.48);
+  box-shadow: 0 26px 56px rgba(3, 10, 34, 0.65), 0 0 34px rgba(56, 189, 248, 0.25);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.hero-stage-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.btn-white-outline {
+  background: rgba(15, 36, 98, 0.78);
+  color: #ffffff;
+  border: 1.5px solid rgba(125, 211, 252, 0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 26px rgba(4, 13, 40, 0.34);
+}
+.btn-white-outline:hover {
+  background: rgba(22, 171, 231, 0.28);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Two-Column Split Sections & Anchored 3D Stage Slots
+      3D scenes stay strictly inside their Left or Right slot (no sliding across)
+   -------------------------------------------------------------------------- */
+.world-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  display: block;
+}
+
+.split-band {
+  position: relative;
+}
+
+.split-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.split-left .split-grid {
+  grid-template-columns: 1.08fr 0.92fr;
+}
+
+.split-right .split-grid {
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.split-content-col {
+  position: relative;
+  z-index: 5;
+}
+
+.dw-stage-slot {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Soft application-matching ambient halo (no dark box) */
+.dw-stage-slot::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(22, 171, 231, 0.14) 0%,
+    rgba(49, 68, 149, 0.08) 48%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.billing-section .dw-stage-slot {
+  height: 500px;
+}
+
+.sticky-slot {
+  position: sticky;
+  top: clamp(92px, 16vh, 140px);
+  align-self: start;
+}
+
+/* Compact inner grids so every section stays balanced inside its column */
+.split-band .about-layout {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.split-band .billing-header,
+.split-band .section-head {
+  text-align: left;
+  margin: 0 0 1.75rem;
+}
+
+.split-band .section-sub {
+  margin: 0;
+}
+
+.split-band .billing-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.split-band .billing-cta,
+.split-band .billing-cta-btns {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.split-band .services-bento {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.split-band .portfolio-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.split-band .process-grid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.split-band .careers-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Final Reveal Section (Single Interactive White & Blue 3D Browser)
+   -------------------------------------------------------------------------- */
+.final-reveal-section {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+  padding: 4.5rem 0;
+}
+body.dark .final-reveal-section {
+  background: linear-gradient(180deg, #081024 0%, #0c1c45 100%);
+}
+
+.final-reveal-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.final-reveal-card {
+  position: relative;
+  z-index: 6;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-soft);
+}
+body.dark .final-reveal-card {
+  background: var(--surface-color);
+}
+
+.final-browser-wrap {
+  position: relative;
+  perspective: 1450px;
+}
+
+.dw-browser-3d {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #7dd3fc;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(20, 36, 102, 0.22), 0 0 28px rgba(22, 171, 231, 0.16);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+}
+
+.dw-browser-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(90deg, #142466, #1d3585);
+  border-bottom: 1px solid rgba(162, 221, 242, 0.35);
+}
+
+.dw-browser-dots { display: flex; gap: 0.28rem; }
+.dw-browser-dots span { width: 8px; height: 8px; border-radius: 50%; background: #ffffff; opacity: 0.85; }
+.dw-browser-dots span:nth-child(2) { background: #38bdf8; }
+.dw-browser-dots span:nth-child(3) { background: #4ade80; }
+
+.hero-cinema-grid > *,
+.split-grid > *,
+.split-content-col,
+.final-reveal-grid > *,
+.final-browser-wrap {
+  min-width: 0;
+}
+
+.dw-browser-url {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.7rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dw-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+  border: 1px solid rgba(74, 222, 128, 0.75);
+}
+
+.dw-live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.dw-browser-body {
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+  color: #102042;
+}
+
+.dw-site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(49, 68, 149, 0.14);
+  margin-bottom: 0.68rem;
+}
+
+.dw-site-logo { display: flex; align-items: center; gap: 0.4rem; }
+.dw-site-logo img { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #16abe7; }
+.dw-site-logo span { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 0.78rem; color: #142466; }
+
+.dw-site-nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.dw-mini-tab {
+  border: none;
+  background: transparent;
+  color: #314495;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.26rem 0.52rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dw-mini-tab.active, .dw-mini-tab:hover { background: #16abe7; color: #ffffff; }
+.dw-mini-view[hidden] { display: none; }
+
+.dw-site-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 0.65rem;
+  align-items: center;
+  background: linear-gradient(135deg, #142466 0%, #314495 55%, #16abe7 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 0.78rem 0.9rem;
+  margin-bottom: 0.68rem;
+}
+
+.dw-mini-pill {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.24rem;
+}
+
+.dw-site-hero h3 { font-size: 0.96rem; margin: 0 0 0.24rem; color: #ffffff; }
+.dw-site-hero p { margin: 0 0 0.5rem; font-size: 0.7rem; color: #e0f2fe; }
+.dw-site-ctas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.dw-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dw-mini-btn.primary { background: #ffd700; color: #142466; }
+.dw-mini-btn.outline { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: rgba(255, 255, 255, 0.48); }
+.dw-browser-body .dw-mini-view:not(#dw-view-overview) .dw-mini-btn.outline {
+  background: #eef6ff;
+  color: #314495;
+  border-color: #314495;
+}
+
+.dw-site-hero-visual { display: flex; flex-direction: column; gap: 0.35rem; }
+.dw-mini-metric {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.34rem 0.5rem;
+  text-align: center;
+}
+.dw-mini-metric span { display: block; font-size: 0.58rem; color: #bae6fd; }
+.dw-mini-metric strong { font-size: 0.78rem; color: #ffffff; }
+
+.dw-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.dw-mini-card {
+  background: #ffffff;
+  border: 1px solid rgba(49, 68, 149, 0.16);
+  border-radius: 10px;
+  padding: 0.55rem 0.6rem;
+}
+.dw-mini-card strong { display: block; font-size: 0.74rem; color: #142466; margin-bottom: 0.12rem; }
+.dw-mini-card span { font-size: 0.64rem; color: #4b5e80; }
+
+.dw-mini-view h4 { font-size: 0.88rem; color: #142466; margin: 0 0 0.5rem; }
+.dw-mini-services-list { display: flex; flex-direction: column; gap: 0.42rem; }
+.dw-mini-srv-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  background: #ffffff; border: 1px solid rgba(49, 68, 149, 0.15); border-radius: 9px; padding: 0.45rem 0.65rem;
+}
+.dw-mini-srv-row strong { display: block; font-size: 0.76rem; color: #142466; }
+.dw-mini-srv-row small { font-size: 0.66rem; color: #4b5e80; }
+
+.dw-mini-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.5rem; }
+.dw-plan-opt {
+  background: #ffffff; border: 1.5px solid rgba(49, 68, 149, 0.22); border-radius: 9px;
+  padding: 0.45rem; font-family: inherit; font-size: 0.7rem; color: #142466; cursor: pointer;
+}
+.dw-plan-opt.active { background: #e0f2fe; border-color: #16abe7; }
+.dw-plan-summary {
+  background: #ffffff; border-left: 4px solid #16abe7; border-radius: 8px;
+  padding: 0.5rem 0.68rem; font-size: 0.72rem; color: #1e293b;
+}
+
+.contact-section,
+.site-footer {
+  position: relative;
+  z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   4. Mobile / Tablet (<= 1024px) & Reduced-Motion Clean Adaptation
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-cinema-grid,
+  .split-left .split-grid,
+  .split-right .split-grid,
+  .final-reveal-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    justify-items: center;
+  }
+
+  .split-content-col,
+  .final-reveal-card,
+  .final-browser-wrap {
+    width: 100%;
+  }
+
+  .sticky-slot {
+    position: static;
+  }
+
+  .split-band .dw-stage-slot {
+    order: -1;
+  }
+
+  .split-band .billing-header,
+  .split-band .section-head,
+  .split-band .billing-cta,
+  .split-band .billing-cta-btns,
+  .final-reveal-card {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center;
+  }
+
+  .split-band .section-sub,
+  .split-band .billing-sub,
+  .final-reveal-card .section-sub {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .final-reveal-card .modal-cta-row {
+    justify-content: center;
+  }
+
+  .dw-stage-slot,
+  .billing-section .dw-stage-slot {
+    height: 280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-stage-slot {
+    height: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .split-band .billing-grid,
+  .split-band .services-bento,
+  .split-band .portfolio-grid,
+  .split-band .careers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-site-nav {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .dw-site-nav-links,
+  .dw-site-ctas {
+    justify-content: center;
+  }
+  .dw-site-hero,
+  .dw-site-cards,
+  .dw-mini-plans {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .dw-mini-srv-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .dw-stage-slot,
+  .billing-section .dw-stage-slot {
+    height: 235px;
+  }
+  .final-reveal-section {
+    padding: 3.4rem 0;
+  }
+  .final-reveal-card {
+    padding: 1.4rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-browser-3d,
+  .hero-stage-card3d {
+    transform: none !important;
+  }
+}
