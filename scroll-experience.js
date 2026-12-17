@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initMiniPortalInteractions();
   initHeroStageCard3D(prefersReduced);
-  initHeroBlueBubbles(prefersReduced);
   initScrollControlled3DWorld(prefersReduced);
   initFinalWhiteBrowserReveal(prefersReduced);
 });
@@ -64,6 +63,12 @@ function initHeroStageCard3D(prefersReduced) {
     return;
   }
 
+  const heroVideo = document.getElementById("hero-stage-video");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.play().catch(() => {});
+  }
+
   let mx = 0;
   let my = 0;
   let p = 0;
@@ -106,73 +111,6 @@ function initHeroStageCard3D(prefersReduced) {
       applyHeroTransform();
     }, { passive: true });
   }
-}
-
-/* --------------------------------------------------------------------------
-   1C. Stage 1 Roaming Small Glowing Blue Square Particles (First Stage Only)
-   -------------------------------------------------------------------------- */
-function initHeroBlueBubbles(prefersReduced) {
-  const canvas = document.getElementById("hero-bubbles-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let w = 0;
-  let h = 0;
-  function resize() {
-    w = canvas.clientWidth || canvas.parentElement?.clientWidth || window.innerWidth;
-    h = canvas.clientHeight || canvas.parentElement?.clientHeight || 560;
-    canvas.width = w;
-    canvas.height = h;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  const count = window.innerWidth <= 1024 ? 26 : 46;
-  const colors = ["#0ea5e9", "#38bdf8", "#0284c7", "#22d3ee"];
-  const specs = Array.from({ length: count }, (_, i) => ({
-    x: Math.random() * Math.max(320, w),
-    y: Math.random() * Math.max(320, h),
-    size: 4.5 + (i % 3) * 1.4,
-    vx: (Math.random() - 0.5) * 0.85,
-    vy: (Math.random() - 0.5) * 0.72,
-    phase: i * 0.75,
-    tilt: (i % 5 === 0 ? 0.14 : 0),
-    alpha: 0.72 + (i % 4) * 0.07,
-    color: colors[i % colors.length]
-  }));
-
-  function renderParticles() {
-    ctx.clearRect(0, 0, w, h);
-    specs.forEach((p) => {
-      if (!prefersReduced) {
-        p.x += p.vx + Math.sin(p.phase) * 0.22;
-        p.y += p.vy + Math.cos(p.phase * 0.85) * 0.18;
-        p.phase += 0.016;
-
-        if (p.x < -12) p.x = w + 12;
-        else if (p.x > w + 12) p.x = -12;
-        if (p.y < -12) p.y = h + 12;
-        else if (p.y > h + 12) p.y = -12;
-      }
-
-      ctx.save();
-      ctx.globalAlpha = p.alpha;
-      ctx.translate(p.x, p.y);
-      if (p.tilt) ctx.rotate(p.tilt);
-      ctx.shadowColor = "rgba(56, 189, 248, 0.75)";
-      ctx.shadowBlur = 6;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
-      ctx.restore();
-    });
-
-    if (!prefersReduced) {
-      requestAnimationFrame(renderParticles);
-    }
-  }
-
-  renderParticles();
 }
 
 /* --------------------------------------------------------------------------
@@ -856,26 +794,77 @@ function buildStage6Realistic(THREE, isMobile) {
   let cubeSlice = null;
   let leftFrame = null;
   let rightFrame = null;
-  const particles = addScrollParticles(THREE, root, isMobile ? 55 : 105, 0x38bdf8, 1.4, 2.2);
+  const particles = addScrollParticles(THREE, root, isMobile ? 55 : 105, 0x0284c7, 1.4, 2.2);
+  particles.mat.size = 0.086;
+
+  function boostStage6Colors(srcCanvas, isBase) {
+    const out = document.createElement("canvas");
+    out.width = srcCanvas.width;
+    out.height = srcCanvas.height;
+    const octx = out.getContext("2d");
+    if (octx) {
+      octx.drawImage(srcCanvas, 0, 0);
+      const imgD = octx.getImageData(0, 0, out.width, out.height);
+      const d = imgD.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3];
+        if (a === 0) continue;
+        let r = d[i];
+        let g = d[i + 1];
+        let b = d[i + 2];
+        const avg = (r + g + b) / 3;
+        const satBoost = 1.85;
+        r = Math.min(255, Math.max(0, Math.round(avg + (r - avg) * satBoost)));
+        g = Math.min(255, Math.max(0, Math.round(avg + (g - avg) * satBoost)));
+        b = Math.min(255, Math.max(0, Math.round(avg + (b - avg) * satBoost)));
+        const mx = Math.max(r, g, b);
+        if (mx < 90) {
+          // Deepen dark core panels into rich royal indigo instead of washed-out grey on white
+          d[i] = Math.min(255, Math.round(r * 0.72 + 12));
+          d[i + 1] = Math.min(255, Math.round(g * 0.78 + 22));
+          d[i + 2] = Math.min(255, Math.round(b * 1.15 + 58));
+          d[i + 3] = isBase ? a : Math.min(255, Math.round(a * 1.35));
+        } else {
+          // Vivid cobalt-cyan & royal violet highlights
+          d[i] = Math.min(255, Math.round(r * 1.08));
+          d[i + 1] = Math.min(255, Math.round(g * 1.05));
+          d[i + 2] = Math.min(255, Math.round(b * 1.16));
+          d[i + 3] = Math.min(255, Math.round(a * 1.2));
+        }
+      }
+      octx.putImageData(imgD, 0, 0);
+    }
+    const tex = new THREE.CanvasTexture(out);
+    if ("SRGBColorSpace" in THREE) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }
 
   loadRealisticStageAssets(THREE, "assets/stages/stage-6.jpg?v=20261216h", ({ sharpTex, softTex, lumData, dw, dh }) => {
+    const vividSharpTex = sharpTex && sharpTex.image ? boostStage6Colors(sharpTex.image, false) : sharpTex;
+    const vividSoftTex = softTex && softTex.image ? boostStage6Colors(softTex.image, true) : softTex;
+
     const baseGeo = new THREE.PlaneGeometry(fullW, fullH, 56, 36);
     applyLuminanceRelief(baseGeo, lumData, dw, dh, 0, 0, 1, 1, 0.34, 0.12);
     baseLayer = new THREE.Mesh(
       baseGeo,
-      new THREE.MeshStandardMaterial({ map: softTex, emissive: 0xffffff, emissiveMap: softTex, emissiveIntensity: 0.25, transparent: true, opacity: 0.12, depthWrite: false })
+      new THREE.MeshStandardMaterial({ map: vividSoftTex, emissive: 0xffffff, emissiveMap: vividSoftTex, emissiveIntensity: 0.38, transparent: true, opacity: 0.25, depthWrite: false })
     );
     root.add(baseLayer);
 
-    cloudSlice = createUvCropped3DSlice(THREE, sharpTex, fullW, fullH, 0.30, 0.48, 0.68, 0.94, 0x38bdf8, 20, 14);
+    cloudSlice = createUvCropped3DSlice(THREE, vividSharpTex, fullW, fullH, 0.30, 0.48, 0.68, 0.94, 0x0284c7, 20, 14);
+    cloudSlice.mat.emissiveIntensity = 0.48;
     applyLuminanceRelief(cloudSlice.geo, lumData, dw, dh, 0.30, 0.48, 0.68, 0.94, 0.25, 0.08);
     root.add(cloudSlice.group);
 
-    cubeSlice = createUvCropped3DSlice(THREE, sharpTex, fullW, fullH, 0.39, 0.06, 0.61, 0.42, 0xd946ef);
+    cubeSlice = createUvCropped3DSlice(THREE, vividSharpTex, fullW, fullH, 0.39, 0.06, 0.61, 0.42, 0x7c3aed);
+    cubeSlice.mat.emissiveIntensity = 0.5;
     root.add(cubeSlice.group);
 
-    leftFrame = createUvCropped3DSlice(THREE, sharpTex, fullW, fullH, 0.06, 0.24, 0.31, 0.86, 0xa855f7);
-    rightFrame = createUvCropped3DSlice(THREE, sharpTex, fullW, fullH, 0.67, 0.24, 0.92, 0.84, 0x38bdf8);
+    leftFrame = createUvCropped3DSlice(THREE, vividSharpTex, fullW, fullH, 0.06, 0.24, 0.31, 0.86, 0x6d28d9);
+    leftFrame.mat.emissiveIntensity = 0.46;
+    rightFrame = createUvCropped3DSlice(THREE, vividSharpTex, fullW, fullH, 0.67, 0.24, 0.92, 0.84, 0x1d4ed8);
+    rightFrame.mat.emissiveIntensity = 0.46;
     root.add(leftFrame.group, rightFrame.group);
   });
 
@@ -883,10 +872,17 @@ function buildStage6Realistic(THREE, isMobile) {
     scene,
     camera,
     update(p, mx, my) {
+      const isDark = document.body.classList.contains("dark");
+      particles.mat.color.setHex(isDark ? 0x38bdf8 : 0x1d4ed8);
+      if (cloudSlice?.rimMat) cloudSlice.rimMat.color.setHex(isDark ? 0x38bdf8 : 0x0284c7);
+      if (cubeSlice?.rimMat) cubeSlice.rimMat.color.setHex(isDark ? 0xd946ef : 0x7c3aed);
+      if (leftFrame?.rimMat) leftFrame.rimMat.color.setHex(isDark ? 0xa855f7 : 0x6d28d9);
+      if (rightFrame?.rimMat) rightFrame.rimMat.color.setHex(isDark ? 0x38bdf8 : 0x1d4ed8);
+
       root.rotation.y = -0.2 + p * 0.4 + mx * 0.18;
       root.rotation.x = 0.06 - p * 0.12 - my * 0.1;
 
-      if (baseLayer) baseLayer.material.opacity = 0.26 + band(p, 0.0, 0.5) * 0.66;
+      if (baseLayer) baseLayer.material.opacity = 0.34 + band(p, 0.0, 0.5) * 0.62;
 
       if (cloudSlice) {
         const ct = band(p, 0.02, 0.62);

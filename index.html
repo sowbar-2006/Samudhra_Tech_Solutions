@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216p" />
-  <link rel="stylesheet" href="scroll-experience.css?v=20261216p" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
+  <link rel="stylesheet" href="scroll-experience.css?v=20261217b" />
 </head>
 <body>
   <!-- Fixed Top Announcement Banner -->
@@ -129,7 +129,6 @@
     <section id="hero" class="hero-cinema-section" data-dw-stage="0">
       <div class="hero-blueprint-bg" aria-hidden="true"></div>
       <div id="hero-scroll-glow" class="hero-scroll-glow" aria-hidden="true"></div>
-      <canvas id="hero-bubbles-canvas" class="hero-bubbles-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero-cinema-grid">
         <div class="hero-content-panel">
@@ -161,7 +160,17 @@
 
         <div class="hero-stage-slot" id="hero-stage-slot">
           <div id="hero-stage-card" class="hero-stage-card3d">
-            <img src="assets/stages/stage-1.jpg?v=20261216i" alt="Visual Studio Code Development Environment on Laptop" class="hero-stage-img" />
+            <video
+              id="hero-stage-video"
+              class="hero-stage-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/stages/stage-1.jpg?v=20261217a">
+              <source src="assets/stage-1-video.mp4?v=20261217a" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
@@ -1284,7 +1293,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
-  <script src="scroll-experience.js?v=20261216o" defer></script>
-  <script src="app.js?v=20261216k" defer></script>
+  <script src="scroll-experience.js?v=20261217c" defer></script>
+  <script src="app.js?v=20261217a" defer></script>
 </body>
 </html>
