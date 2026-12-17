@@ -65,24 +65,8 @@ img { max-width: 100%; display: block; }
 .icon-xs { width: 15px; height: 15px; display: inline-block; vertical-align: middle; }
 
 /* ==========================================================================
-   Announcement Bar & Header
+   Shared Gold Badges
    ========================================================================== */
-.announcement-bar {
-  position: relative;
-  z-index: 1050;
-  background: linear-gradient(135deg, #0f1e5c 0%, #1a3a8f 42%, #16abe7 100%);
-  color: #ffffff;
-  padding: 0.58rem 1rem;
-}
-.announcement-bar[hidden] { display: none; }
-.announcement-inner {
-  max-width: 1280px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;
-}
-.announcement-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.announcement-text { margin: 0; font-size: 0.9rem; font-weight: 500; }
-.announcement-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-
 .badge-gold {
   display: inline-flex; align-items: center; gap: 0.3rem;
   background: var(--gold); color: var(--gold-text);
@@ -94,12 +78,6 @@ img { max-width: 100%; display: block; }
   display: inline-flex; align-items: center; gap: 0.35rem;
   background: var(--gold); color: var(--gold-text);
   font-weight: 700; font-size: 0.8rem; padding: 0.32rem 0.75rem; border-radius: 999px;
-}
-
-.announcement-close {
-  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff; width: 28px; height: 28px; border-radius: 50%;
-  font-size: 1.15rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
 
 /* ==========================================================================
@@ -1002,9 +980,6 @@ body.dark .contact-form-card {
 
   /* Center EVERYTHING cleanly in the middle of the page on mobile / tablet */
   .container { padding: 0 1rem; }
-  .announcement-inner,
-  .announcement-left,
-  .announcement-actions { justify-content: center; text-align: center; }
 
   .hero-content-panel,
   .section-head,

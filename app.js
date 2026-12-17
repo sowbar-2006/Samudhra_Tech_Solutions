@@ -93,11 +93,6 @@ function initThemeToggle() {
 }
 
 function initNavigationAndAnnouncement() {
-  const announcement = document.getElementById("fixed-top-wrapper");
-  document.getElementById("close-announcement")?.addEventListener("click", () => {
-    if (announcement) announcement.hidden = true;
-  });
-
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const navMenu = document.getElementById("nav-menu");
 
